@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Kiss Day 💋</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', cursive;
+    color: #fff;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+    z-index: 2;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-size: 3.4rem;
+    margin-bottom: 15px;
+}
+
+.name {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    opacity: 0.95;
+}
+
+.kiss {
+    font-size: 5.5rem;
+    margin: 20px 0;
+    animation: kissPulse 1.4s infinite;
+}
+
+p {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    margin-top: 15px;
+    display: none;
+}
+
+.tap {
+    margin-top: 25px;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+@keyframes kissPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating kisses */
+.floating-kiss {
+    position: absolute;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+    opacity: 0.85;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music (tap to start) -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" onclick="revealLove()">
+    <h1>Happy Kiss Day 💋</h1>
+    <div class="name">Akanksha, my bholu 💞</div>
+
+    <div class="kiss">💏</div>
+
+    <p id="loveText">
+        A kiss is where my soul meets yours,<br>
+        where time pauses and hearts melt.<br><br>
+
+        If I kissed you today,<br>
+        it wouldn’t just be lips touching—<br>
+        it would be my heart whispering,<br>
+        <i>“I choose you, always.”</i> ❤️
+    </p>
+
+    <div class="tap">Tap anywhere for a kiss 💋</div>
+</div>
+
+<script>
+function revealLove() {
+    document.getElementById("loveText").style.display = "block";
+    document.getElementById("music").play();
+}
+
+// Floating kiss animation
+function createKiss() {
+    const kiss = document.createElement("div");
+    kiss.classList.add("floating-kiss");
+    kiss.innerHTML = "💋";
+    kiss.style.left = Math.random() * 100 + "vw";
+    kiss.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(kiss);
+
+    setTimeout(() => {
+        kiss.remove();
+    }, 6000);
+}
+
+setInterval(createKiss, 400);
+</script>
+
+</body>
+</html>
